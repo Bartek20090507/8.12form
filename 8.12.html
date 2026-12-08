@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        body {
+            background-color: #e8f0f8;
+        }
+
+        header, footer {
+            background-color: #2457a6;
+            color: white;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        main {
+            background-color: #d9f3f5;
+            min-height: 600px;
+            padding: 30px 10px;
+        }
+
+        .pierwszy {
+            background-color: white;
+            width: 70%;
+            max-width: 500px;
+            padding: 25px;
+            border: 1px solid #b5cbd0;
+            border-radius: 15px;
+            margin: auto;
+            box-shadow: 0px 3px 10px #999;
+            line-height: 2;
+        }
+
+        .drugi {
+            background-color: white;
+            width: 70%;
+            max-width: 500px;
+            padding: 25px;
+            border: 1px solid #b5cbd0;
+            border-radius: 15px;
+            margin: auto;
+            box-shadow: 0px 3px 10px #999;
+            display: none;
+            line-height: 2;
+        }
+
+        input, select {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            background-color: #2457a6;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #163d7a;
+        }
+
+        .drugi h2 {
+            margin-bottom: 15px;
+        }
+
+        footer {
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Formularz</h1>
+    </header>
+
+    <main>
+        <section class="pierwszy">
+
+            <input type="radio" name="plec" id="kobieta" value="kobieta">
+            <label for="kobieta">Kobieta</label>
+            <br>
+
+            <input type="radio" name="plec" id="mezczyzna" value="mezczyzna">
+            <label for="mezczyzna">Mężczyzna</label>
+            <br>
+
+            <label for="wiek">Wiek:</label>
+            <input type="number" id="wiek">
+            <br>
+
+            <label for="zgoda">Zgoda:</label>
+            <input type="checkbox" id="zgoda">
+            <br>
+
+            <label for="kolor">Ulubiony kolor:</label>
+
+            <select id="kolor">
+                <option value="zielony">zielony</option>
+                <option value="niebieski">niebieski</option>
+                <option value="czerwony">czerwony</option>
+            </select>
+
+            <br><br>
+
+            <button onclick="wypelnij()">Wypełnij</button>
+
+        </section>
+
+        <br>
+
+        <section class="drugi"></section>
+
+    </main>
+
+    <footer>
+        Autor: Bartłomiej Szczepanik
+    </footer>
+
+    <script>
+
+        let kobiety = [];
+        let mezczyzni = [];
+
+        let zgody = 0;
+
+        let zielony = 0;
+        let niebieski = 0;
+        let czerwony = 0;
+
+        function wypelnij() {
+
+            let wiek = Number(document.getElementById("wiek").value);
+
+            let kobieta = document.getElementById("kobieta").checked;
+            let mezczyzna = document.getElementById("mezczyzna").checked;
+
+            let zgoda = document.getElementById("zgoda").checked;
+
+            let kolor = document.getElementById("kolor").value;
+
+            if (wiek <= 0 || (!kobieta && !mezczyzna)) {
+                alert("Podaj wiek i wybierz płeć!");
+                return;
+            }
+
+            // Dodawanie wieku do tablic
+
+            if (kobieta == true) {
+                kobiety.push(wiek);
+            }
+
+            if (mezczyzna == true) {
+                mezczyzni.push(wiek);
+            }
+
+            // Liczenie zgód
+
+            if (zgoda == true) {
+                zgody++;
+            }
+
+            // Liczenie kolorów
+
+            if (kolor == "zielony") {
+                zielony++;
+            }
+
+            if (kolor == "niebieski") {
+                niebieski++;
+            }
+
+            if (kolor == "czerwony") {
+                czerwony++;
+            }
+
+            // Średni wiek kobiet
+
+            let sumaK = 0;
+
+            for (let i = 0; i < kobiety.length; i++) {
+                sumaK = sumaK + kobiety[i];
+            }
+
+            let sredniaK = 0;
+
+            if (kobiety.length > 0) {
+                sredniaK = sumaK / kobiety.length;
+            }
+
+            // Średni wiek mężczyzn
+
+            let sumaM = 0;
+
+            for (let i = 0; i < mezczyzni.length; i++) {
+                sumaM = sumaM + mezczyzni[i];
+            }
+
+            let sredniaM = 0;
+
+            if (mezczyzni.length > 0) {
+                sredniaM = sumaM / mezczyzni.length;
+            }
+
+            // Średni wiek wszystkich osób
+
+            let suma = sumaK + sumaM;
+
+            let liczbaOsob = kobiety.length + mezczyzni.length;
+
+            let srednia = 0;
+
+            if (liczbaOsob > 0) {
+                srednia = suma / liczbaOsob;
+            }
+
+            // Wyświetlanie wyników
+
+            let sekcja = document.querySelector(".drugi");
+
+            sekcja.style.display = "block";
+
+            // Zmiana tła na wybrany kolor
+
+            if (kolor == "zielony") {
+                sekcja.style.backgroundColor = "green";
+            }
+
+            if (kolor == "niebieski") {
+                sekcja.style.backgroundColor = "aqua";
+            }
+
+            if (kolor == "czerwony") {
+                sekcja.style.backgroundColor = "red";
+            }
+
+            sekcja.innerHTML = `
+                <h2>Wyniki</h2>
+
+                <p>Średni wiek kobiet: ${sredniaK.toFixed(2)}</p>
+
+                <p>Średni wiek mężczyzn: ${sredniaM.toFixed(2)}</p>
+
+                <p>Średni wiek wszystkich: ${srednia.toFixed(2)}</p>
+
+                <p>Ilość zgód: ${zgody}</p>
+
+                <h3>Wybrane kolory:</h3>
+
+                <p>Zielony: ${zielony}</p>
+
+                <p>Niebieski: ${niebieski}</p>
+
+                <p>Czerwony: ${czerwony}</p>
+            `;
+
+        }
+
+    </script>
+
+</body>
+</html>
